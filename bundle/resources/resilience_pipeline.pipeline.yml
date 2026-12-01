@@ -11,7 +11,7 @@ resources:
       continuous: false
       libraries:
         - notebook:
-            path: ../pipeline/resilience_scoring_pipeline.py
+            path: ../pipeline/resilience_scoring_pipeline.sql
       configuration:
         resilience.catalog: ${var.catalog}
         resilience.schema: ${var.schema}

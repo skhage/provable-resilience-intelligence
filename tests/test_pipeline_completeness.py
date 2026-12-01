@@ -67,6 +67,11 @@ def _read_notebook_workspace_format(nb_dir: pathlib.Path) -> str:
     if py_file.exists():
         return py_file.read_text()
 
+    # Try SQL source file (SQL pipelines; P43 sync)
+    sql_file = nb_dir.with_suffix(".sql")
+    if sql_file.exists():
+        return sql_file.read_text()
+
     # Try directory with cell files (Databricks source format)
     if nb_dir.is_dir():
         content_parts = []
