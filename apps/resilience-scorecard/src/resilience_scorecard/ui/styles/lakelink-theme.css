@@ -333,6 +333,8 @@ body {
 .badge.completed { background: #DCFCE7; color: #166534; }
 /* BUG-DW-104 (8): platinum fill vanishes on even (platinum) zebra rows; 3.0:1 outline keeps the shape (same fix as BUG-DW-091 cov-inv). */
 .badge.cancelled { background: var(--lf-platinum); color: var(--lf-iron); border-color: var(--lf-platinum-shade); }
+/* BUG-APP-206: legacy 'dismissed' terminal status shares the neutral cancelled treatment. */
+.badge.dismissed { background: var(--lf-platinum); color: var(--lf-iron); border-color: var(--lf-platinum-shade); }
 
 /* Hazard type badges (HAZARD-VIS-SPEC §2) — tinted-bg + dark-text for WCAG AA */
 .badge.severe_weather { background: #FFF7ED; color: #7C2D12; } /* 8.83:1 ✅ AAA */

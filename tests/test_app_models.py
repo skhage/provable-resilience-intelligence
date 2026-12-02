@@ -88,7 +88,8 @@ class TestPydanticModels:
         assert score.resilience_score == 72.5
 
     def test_action_status_enum_values(self):
-        assert set(ActionStatus) == {"pending", "in_progress", "completed", "cancelled"}
+        # BUG-APP-206: 'dismissed' is readable (legacy live rows) but rejected on write.
+        assert set(ActionStatus) == {"pending", "in_progress", "completed", "cancelled", "dismissed"}
 
     def test_action_type_enum_values(self):
         assert set(ActionType) == {
@@ -212,6 +213,7 @@ class TestMockDataGenerators:
             + summary["in_progress_count"]
             + summary["completed_count"]
             + summary["cancelled_count"]
+            + summary["dismissed_count"]
         )
         assert status_sum == len(actions)
         # Schema contract: mock summary must validate against the API response model

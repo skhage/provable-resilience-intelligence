@@ -314,7 +314,7 @@ def generate_mock_crosswalk_summary() -> dict:
 
 def generate_mock_action_summary(actions: list[dict]) -> dict:
     """Derive action queue summary from mock actions."""
-    counts = {"pending": 0, "in_progress": 0, "completed": 0, "cancelled": 0}
+    counts = {"pending": 0, "in_progress": 0, "completed": 0, "cancelled": 0, "dismissed": 0}
     crit_pending = 0
     for a in actions:
         counts[a["status"]] = counts.get(a["status"], 0) + 1
@@ -327,6 +327,7 @@ def generate_mock_action_summary(actions: list[dict]) -> dict:
         "in_progress_count": counts["in_progress"],
         "completed_count": counts["completed"],
         "cancelled_count": counts["cancelled"],
+        "dismissed_count": counts["dismissed"],
         "critical_pending": crit_pending,
     }
 

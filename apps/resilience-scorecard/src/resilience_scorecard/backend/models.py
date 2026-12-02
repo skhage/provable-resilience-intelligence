@@ -6,7 +6,7 @@ from datetime import datetime
 from enum import Enum
 from typing import Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 
 # ---------------------------------------------------------------------------
@@ -61,6 +61,10 @@ class ActionStatus(str, Enum):
     IN_PROGRESS = "in_progress"
     COMPLETED = "completed"
     CANCELLED = "cancelled"
+    # BUG-APP-206: read-only legacy terminal state. 1,936 Lakebase proactive_actions rows carry
+    # 'dismissed'; without it every /api/actions response failed validation (HTTP 500).
+    # Writes still reject it (see ActionStatusUpdate) so new rows use 'cancelled' (BUG-DW-030).
+    DISMISSED = "dismissed"
 
 
 # ---------------------------------------------------------------------------
@@ -166,6 +170,14 @@ class ActionStatusUpdate(BaseModel):
     resolution_notes: str | None = None
     assigned_to: str | None = None
 
+    @field_validator("status")
+    @classmethod
+    def _reject_legacy_dismissed(cls, v: ActionStatus) -> ActionStatus:
+        """BUG-APP-206: 'dismissed' is readable legacy data only; new writes use 'cancelled'."""
+        if v == ActionStatus.DISMISSED:
+            raise ValueError("'dismissed' is a legacy read-only status; use 'cancelled'")
+        return v
+
 
 class ActionQueueSummaryOut(BaseModel):
     """Action queue aggregate counts."""
@@ -174,6 +186,7 @@ class ActionQueueSummaryOut(BaseModel):
     in_progress_count: int
     completed_count: int
     cancelled_count: int
+    dismissed_count: int = 0  # BUG-APP-206: legacy read-only status
     critical_pending: int
 
 

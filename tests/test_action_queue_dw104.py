@@ -53,7 +53,8 @@ def test_status_label_map_known_answers():
     d = _node_ts(_COPY, "{m:M.STATUS_LABEL, all:M.statusLabel(undefined), "
                         "ip:M.statusLabel('in_progress'), odd:M.statusLabel('on_hold_by_noc')}")
     assert d["m"] == {"pending": "Pending", "in_progress": "In progress",
-                      "completed": "Completed", "cancelled": "Cancelled"}
+                      "completed": "Completed", "cancelled": "Cancelled",
+                      "dismissed": "Dismissed"}  # BUG-APP-206 legacy read-only status
     assert d["all"] == "All"
     assert d["ip"] == "In progress"
     # Unknown enums: every underscore replaced (old bug replaced only the first).

@@ -1425,6 +1425,7 @@ class CatalogSqlService:
               SUM(CASE WHEN status = 'in_progress' THEN 1 ELSE 0 END) AS in_progress_count,
               SUM(CASE WHEN status = 'completed'   THEN 1 ELSE 0 END) AS completed_count,
               SUM(CASE WHEN status = 'cancelled' THEN 1 ELSE 0 END) AS cancelled_count,
+              SUM(CASE WHEN status = 'dismissed' THEN 1 ELSE 0 END) AS dismissed_count,
               SUM(CASE WHEN status = 'pending' AND priority = 'critical' THEN 1 ELSE 0 END) AS critical_pending
             FROM proactive_action
         """
@@ -1438,6 +1439,7 @@ class CatalogSqlService:
             "in_progress_count": int(row.get("in_progress_count", 0)),
             "completed_count": int(row.get("completed_count", 0)),
             "cancelled_count": int(row.get("cancelled_count", 0)),
+            "dismissed_count": int(row.get("dismissed_count", 0) or 0),
             "critical_pending": int(row.get("critical_pending", 0)),
         }
 

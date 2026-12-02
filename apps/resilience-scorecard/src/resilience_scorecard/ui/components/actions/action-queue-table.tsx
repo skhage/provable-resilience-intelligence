@@ -340,7 +340,7 @@ function ActionTableContent() {
     <>
       {/* Status filter tabs (UX-REM-A11Y-LANDMARKS §5 + UX-REM-A11Y-FILTER-PRESSED) */}
       <div role="group" aria-label="Status filters" className="filter-bar">
-        {[undefined, "pending", "in_progress", "completed", "cancelled"].map((s) => (
+        {[undefined, "pending", "in_progress", "completed", "cancelled", "dismissed"].map((s) => (
           <button
             key={s ?? "all"}
             type="button"

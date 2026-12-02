@@ -9,6 +9,8 @@ export const STATUS_LABEL: Readonly<Record<string, string>> = {
   in_progress: "In progress",
   completed: "Completed",
   cancelled: "Cancelled",
+  // BUG-APP-206: legacy read-only terminal status (1,936 live rows).
+  dismissed: "Dismissed",
 };
 
 /**

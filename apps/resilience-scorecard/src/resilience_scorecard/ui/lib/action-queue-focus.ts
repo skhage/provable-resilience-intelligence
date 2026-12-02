@@ -29,6 +29,7 @@ const FILTER_WORDS: Record<string, string> = {
   in_progress: "in progress",
   completed: "completed",
   cancelled: "cancelled",
+  dismissed: "dismissed", // BUG-APP-206
 };
 
 /**

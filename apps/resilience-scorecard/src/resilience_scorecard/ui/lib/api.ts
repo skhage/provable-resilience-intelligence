@@ -88,7 +88,8 @@ export type ConduitCoverageSummary = {
   }[];
   source_table: string;
 };
-export type ActionStatus = "pending" | "in_progress" | "completed" | "cancelled";
+// BUG-APP-206: 'dismissed' is a legacy read-only status (the backend rejects it on PATCH).
+export type ActionStatus = "pending" | "in_progress" | "completed" | "cancelled" | "dismissed";
 export type ActionStatusUpdate = {
   status: ActionStatus | string;
   resolution_notes?: string | null;
