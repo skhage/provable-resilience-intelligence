@@ -8,6 +8,9 @@
  * - notify: alert customer about potential service impact
  *
  * Status transitions: pending → in_progress → completed | cancelled
+ * Terminal states: completed, cancelled, dismissed. 'dismissed' (BUG-DW-206) is a legacy
+ * read-only terminal state: rows are shown and filterable, but no UI control or PATCH
+ * (ActionStatusUpdate rejects it with 422) can move an action into or out of it.
  * Header/nav/skip-nav live in __root.tsx (UX-REM-LAYOUT-ROOT).
  */
 import { createFileRoute } from "@tanstack/react-router";

@@ -166,8 +166,12 @@ def test_cancelled_badge_outline():
 
 def test_route_comment_uses_cancelled():
     s = _read(_ROUTE)
-    assert "dismissed" not in s
-    assert "completed | cancelled" in s
+    # BUG-DW-206 (8) documents 'dismissed' as a legacy read-only terminal state, but it must
+    # never appear as a transition target on the transitions line.
+    transitions = [ln for ln in s.splitlines() if "Status transitions:" in ln]
+    assert len(transitions) == 1
+    assert "dismissed" not in transitions[0]
+    assert "completed | cancelled" in transitions[0]
 
 
 def test_brand_no_old_name():

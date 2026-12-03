@@ -136,10 +136,11 @@ def test_ui_filter_tab_and_type_include_dismissed():
 
 
 def test_ui_dismissed_badge_matches_cancelled_treatment():
+    """BUG-DW-206 superseded the shared look: cancelled keeps platinum; dismissed is covered in test_dismissed_status_ui_dw206."""
     css = _read("styles/lakelink-theme.css")
     rule = "{ background: var(--lf-platinum); color: var(--lf-iron); border-color: var(--lf-platinum-shade); }"
     assert f".badge.cancelled {rule}" in css
-    assert f".badge.dismissed {rule}" in css
+    assert ".badge.dismissed {" in css
 
 
 def test_no_row_action_buttons_for_dismissed():

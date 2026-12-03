@@ -50,10 +50,14 @@ export type SrlgMember = { [k: string]: any };
 export type HazardOverlay = { [k: string]: any };
 export type ProactiveAction = { action_id: string; status: string; [k: string]: any };
 export type ActionQueueSummary = {
+  total_actions: number;
   critical_pending: number;
   pending_count: number;
   in_progress_count: number;
   completed_count: number;
+  cancelled_count: number;
+  // BUG-DW-206: legacy read-only terminal status; the five status counts sum to total_actions.
+  dismissed_count: number;
   [k: string]: any;
 };
 // P35-APP-CONDUIT-COVERAGE-BADGE (v4 shadow: physical_resource_conduit_v4_candidate)
