@@ -62,7 +62,7 @@ jobs:
       - name: Tag release
         run: |
           # Calendar-based auto-tag for traceability; milestone semver tags (v0.1.0) are manual.
-          # See BRANCH-STRATEGY.md for tag conventions.
+          # See CONTRIBUTING.md (Tags) for tag conventions.
           VERSION=$(date +v%Y.%m.%d-${GITHUB_SHA::7})
           git tag $VERSION
           git push origin $VERSION

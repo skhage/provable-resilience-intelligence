@@ -222,7 +222,7 @@ jobs:
         run: |
           # CEO Directive: All assets must use "Lakelink Fiber", never "Lumen Technologies"
           # Allowlist (meta-docs/enforcers that explain the rule): .assistant_instructions.md,
-          # BRAND-GUIDE.md, UX-DESIGN-SPEC.md, CONTRIBUTING.md, BRANCH-STRATEGY.md, design-system.md,
+          # BRAND-GUIDE.md, UX-DESIGN-SPEC.md, CONTRIBUTING.md, design-system.md,
           # .github/ (this check itself) and tests/ (branding test fixtures).
           FORBIDDEN=$(grep -rn "Lumen Technologies\|Lumen Enterprise" \
             --include='*.py' --include='*.sql' --include='*.yml' --include='*.yaml' \
@@ -233,7 +233,6 @@ jobs:
                      -e 'BRAND-GUIDE.md' \
                      -e 'UX-DESIGN-SPEC.md' \
                      -e 'CONTRIBUTING.md' \
-                     -e 'BRANCH-STRATEGY.md' \
                      -e 'design-system.md' || true)
           if [ -n "$FORBIDDEN" ]; then
             echo "::error::Branding violation — found forbidden references:"

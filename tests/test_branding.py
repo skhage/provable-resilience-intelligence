@@ -27,7 +27,6 @@ META_EXCEPTIONS = {
     "BRAND-GUIDE.md",
     "UX-DESIGN-SPEC.md",
     "CONTRIBUTING.md",
-    "BRANCH-STRATEGY.md",
     "design-system.md",
 }
 

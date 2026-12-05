@@ -22,7 +22,7 @@ provable-resilience-intelligence/
 │   └── src/                    # Dashboard JSON
 ├── apps/resilience-scorecard/  # React/FastAPI app
 ├── .github/workflows/          # CI/CD (ci.yml + deploy.yml)
-├── BRANCH-STRATEGY.md          # Git flow docs
+├── CONTRIBUTING.md             # Git flow, branch rules, commit and PR conventions
 └── tests/                      # Unit tests
 ```
 
@@ -303,3 +303,97 @@ echo "=== Done ==="
 | @app-developer | App source code, UI issues |
 | @pm | Prioritization, blockers, CEO escalation |
 | CEO (human) | Infrastructure creation (repos, endpoints, SPs) |
+
+## 11. Staging Checklist
+
+> Merged from STAGING-CHECKLIST.md (P19-DEVOPS-STAGING-DEPLOY-PREP, 2026-10-23) by @devops for P381-DEVOPS-ROOT-DOC-CLEANUP (2026-12-05). Baseline tag: `v0.4-resilience` (commit 90f7ef6).
+
+### 11.1 Pre-Deployment Verification
+
+| # | Check | How |
+| --- | --- | --- |
+| 1 | DAB dev target validates | `databricks bundle validate --target dev` |
+| 2 | DAB prod target validates | `databricks bundle validate --target prod` (the /Shared writable warning is expected until the prod SP exists) |
+| 3 | Pipeline source present | `bundle/pipeline/resilience_scoring_pipeline.sql` (5 MVs, synced from the canonical pipeline by P43, commit 048efd1) |
+| 4 | Dashboard JSON present | `bundle/src/lakelink_fiber_provable_resilience_scorecard.lvdash.json` |
+| 5 | App source complete | `apps/resilience-scorecard/` with `app.yaml` configured |
+| 6 | Model serving config | `resilience_model.serving.yml` (auto-capture on) |
+| 7 | Job config | `resilience_job.job.yml` (daily 06:00 CT) |
+| 8 | Test suite passes | `pytest tests/` |
+| 9 | CI/CD pipelines present | `ci.yml` + `deploy.yml` in `.github/workflows/` |
+| 10 | Branches in sync | `main` and `develop` fast-forwardable from the hygiene branch |
+| 11 | Branding compliance | "Lakelink Fiber" only; CI branding grep and `tests/test_branding.py` pass |
+
+### 11.2 Merge-Range Constraints (devops/session-25-hygiene -> develop/main)
+
+| Constraint | Rule | Verify after merge |
+| --- | --- | --- |
+| P108 SRLG overlay (P112, QA ruling P111) | Merge `0a69a02..7da6e0c` together (a plain merge or squash of the branch). **Never cherry-pick `0a69a02` alone.** It changes the frozen v3 `_SRLG_BY_REGION_SQL` (sha `6429a95e`) and re-pins its own test, so CI would stay green on a broken freeze. `7da6e0c` restores sha `c24ace6c`. | `pytest tests/test_srlg_overlay_v4_p97.py tests/test_srlg_overlay_p108.py` passes (12 + 29), and `V3_SRLG_SHA256` in the p97 test starts with `c24ace6c` |
+
+> @devops S97 (2026-11-05) verified at HEAD 0e6065e: AST sha of `_SRLG_BY_REGION_SQL` is ed72998=c24ace6c, 0a69a02=6429a95e, 7da6e0c=c24ace6c, 0e6065e=c24ace6c. The negative check also works: the 0a69a02 code run with the 7da6e0c p97 test fails `test_v3_srlg_sql_byte_identical`.
+
+### 11.3 App Environment Variables
+
+| Variable | Value |
+| --- | --- |
+| `RESILIENCE_SCORECARD_LAKEBASE_HOST` | ep-summer-hill-d2s98kn6.database.us-east-1.cloud.databricks.com |
+| `RESILIENCE_SCORECARD_LAKEBASE_ENDPOINT` | projects/telco-provable-resilience-intelligence-project/branches/production/endpoints/primary |
+| `RESILIENCE_SCORECARD_CATALOG` | cdm_tmforum |
+| `RESILIENCE_SCORECARD_SCHEMA` | provable_resilience_intelligence |
+| `RESILIENCE_SCORECARD_WAREHOUSE_ID` | 9cd919d96b11bf1c (Apps & Agents Warehouse; replaces deleted 7b65956f30d66feb) |
+
+### 11.4 Post-Deploy Verification
+
+1. Confirm pipeline created: `databricks pipelines list`
+2. Confirm job created: `databricks jobs list`
+3. Confirm app deployed: `databricks apps list`
+4. Trigger a test pipeline run with the pipeline ID
+5. Verify the dashboard renders with live data
+
+### 11.5 App KPI Parity vs PRI-DEMO-FREEZE-v3 (P23 smoke, P33-APP-V3-KPI-PARITY-CHECK)
+
+The app queries table HEAD (no VERSION AS OF). Before the smoke test, run the fingerprint gate for each table (DEC-PRI-V4-PIN-FINGERPRINT-GATES, P65): `rb.fingerprint_gate(spark, '<table>', 'PRI-DEMO-FREEZE-v3')` from `ops/v4_cutover_runbook.py` must return `FP_PASS`. It recomputes row count, the v1 and v2 sha2 fingerprints and the column count, and compares them with `freeze_pin_fingerprint_gate`. Any other status means the demo is no longer at freeze state, so stop and flag @data-planner. Delta version numbers in the table below are informational only; Delta 7-day retention means the old versions may no longer be readable.
+
+| Table read by app | v3 pin (version / rows) | Verified 2026-10-25 |
+| --- | --- | --- |
+| resilience_score_snapshot | v22 / 8,000 | match |
+| proactive_action | v15 / 11,276 | match |
+| service_inventory | v7 / 8,000 | match |
+| customer | v6 / 1,200 | match |
+| geographic_site | v6 / 2,969 | match |
+| shared_risk_group | v10 / 12,235 | match |
+| geographic_hazard_event | v34 / 57,399 | match |
+| hazard_span_proximity | v14 / 15,524 | match |
+
+Expected values on the `/` KPI tiles (from `/api` summary; any mock value is a FAIL):
+
+* Total services: 8,000
+* Avg resilience score: tile shows **61.5**, because `_SUMMARY_SQL` uses ROUND(...,1). The exact value is 61.549, and the v3 pin of 61.55 is the 2-dp form of the same number, so 61.5 is correct.
+* Critical (<40): **848**. High 40-60: 2,932. Medium 60-75: 2,635. Low >=75: 1,585.
+* Total revenue at risk: **$48,445,092.90**, displayed as $48.45M.
+* Total SRLG groups (distinct srlg_id): 809. Total single-point failures (sum of active_alarms): 498,465.
+* Action queue (`/actions`): 11,276 rows, and the inner join to service_inventory drops none. Pending 3,159 (critical 480 / high 805 / medium 954 / low 920). Completed 6,181. Cancelled 1,936.
+
+### 11.6 Rollback to Baseline Tag
+
+```bash
+git checkout v0.4-resilience
+databricks bundle deploy --target <target>
+git checkout main   # return after the fix
+```
+
+| Resource | Rollback Method |
+| --- | --- |
+| Pipeline | Delete pipeline then redeploy from tag |
+| Job | Delete job then redeploy from tag |
+| App | Delete app then redeploy from tag |
+| Model endpoint | Delete endpoint then redeploy from tag |
+| Dashboard | Overwritten on next deploy; use `bundle deploy` from tag |
+
+### 11.7 Outstanding Prerequisites (prod)
+
+| Item | Owner | Status |
+| --- | --- | --- |
+| Service principal `provable-resilience-prod` | CEO/Admin | Not yet created (P22-PM-ESCALATE-PROD-DEPLOY-CREDS) |
+| GitHub secrets for prod deploy (prefer OIDC federation over a PAT) | CEO | Not yet configured |
+| Prod `run_as` uncomment in databricks.yml; root_path off /Shared | @devops | Blocked on SP creation |

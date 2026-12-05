@@ -8,7 +8,7 @@
 #   - Dashboard JSON:      bundle/src/
 #   - CI/CD:               .github/workflows/
 #   - Tests:               tests/
-#   - Branch strategy:     BRANCH-STRATEGY.md
+#   - Branch strategy:     CONTRIBUTING.md
 #
 # Previous bundle root was bundle/databricks.yml. Moved here for
 # DEVOPS-BUNDLE-ROOT-RESTRUCTURE: DAB does not support ../ in
