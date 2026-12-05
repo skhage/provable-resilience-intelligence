@@ -57,6 +57,7 @@ import {
   priorityLabel,
   priorityAria,
   priorityBadgeClass,
+  statusBreakdownCaption,
 } from "@/lib/action-queue-copy";
 
 /** Lucide icon per action type — brand guide §6: 1.5px stroke, 16px inline */
@@ -134,8 +135,14 @@ function ActionSummaryCards() {
   const pendingCount = formatCount(summary.pending_count);
   const inProgressCount = formatCount(summary.in_progress_count);
   const completedCount = formatCount(summary.completed_count);
+  // BUG-DW-207: the cards show 3 of the 5 status counts, so a plain-text caption under the
+  // row lists all five plus the total and the queue reconciles. It is shown in both v3 and v4
+  // modes (the v3 freeze is lifted, directive 5). It is not role=status, so it is not
+  // announced on every refetch, and it follows the cards in DOM order.
+  const breakdown = statusBreakdownCaption(summary, formatCount);
 
   return (
+    <>
     <div className="kpi-row">
       <div className="kpi-card critical"
            role="group" aria-label={`Critical Pending: ${criticalPending}`}>
@@ -159,6 +166,8 @@ function ActionSummaryCards() {
       </div>
       {v4Kpis && <MrcProtectedCard />}
     </div>
+    <p className="kpi-caption action-status-breakdown">{breakdown}</p>
+    </>
   );
 }
 

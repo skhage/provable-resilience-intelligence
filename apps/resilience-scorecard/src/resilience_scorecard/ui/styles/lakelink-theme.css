@@ -2730,6 +2730,15 @@ select:focus-visible,
   overflow-wrap: anywhere;
 }
 
+/* BUG-DW-207: /actions status breakdown line under the KPI row. Iron on the platinum page
+   (6.90:1), inherits .kpi-caption (12px, wraps at 320px / 200% zoom). Pulls up to sit just
+   under the cards, then restores the row's bottom gap before the table. */
+.kpi-row + .action-status-breakdown {
+  margin-top: calc(var(--space-sm) - var(--space-lg));
+  margin-bottom: var(--space-lg);
+  max-width: 100%;
+}
+
 /* BUG-DW-097 item 1: v4-only disclosure qualifier inside .kpi-value (e.g. SRLG Groups
    '(metro/access)'). Solid iron #4D4D4D (8.45:1 on white) per the disclosure house rule above;
    the v3 .kpi-sub (80% alpha) stays byte-identical. */

@@ -129,6 +129,35 @@ export function formatHazardTime(value: unknown, locale?: string, timeZone?: str
   return d.toLocaleString(locale, opts);
 }
 
+/** BUG-DW-207: the five status counts plus the total, as read from ActionQueueSummary. */
+export type StatusBreakdownCounts = {
+  total_actions: number;
+  pending_count: number;
+  in_progress_count: number;
+  completed_count: number;
+  cancelled_count: number;
+  dismissed_count: number;
+};
+
+/**
+ * BUG-DW-207: one-line status breakdown shown under the /actions KPI row so the queue
+ * reconciles (the cards show only pending / in progress / completed). Every number goes
+ * through `fmt`, and the component passes formatCount() from lib/bb-srlg-disclosure.
+ * This module stays import-free so Node can evaluate it directly in tests.
+ * Missing or non-finite counts are shown as 0.
+ */
+export function statusBreakdownCaption(
+  s: StatusBreakdownCounts,
+  fmt: (n: number) => string,
+): string {
+  const n = (v: unknown) => fmt(typeof v === "number" && Number.isFinite(v) ? v : 0);
+  return (
+    `${n(s.total_actions)} actions: ${n(s.pending_count)} pending, ` +
+    `${n(s.in_progress_count)} in progress, ${n(s.completed_count)} completed, ` +
+    `${n(s.cancelled_count)} cancelled, ${n(s.dismissed_count)} dismissed (read-only)`
+  );
+}
+
 /** Number of KPI skeleton cards in the Suspense fallback: 5 with the v4 MRC card (item 7). */
 export function actionKpiSkeletonCount(v4Kpis: boolean): number {
   return v4Kpis ? 5 : 4;
