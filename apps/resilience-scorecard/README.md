@@ -22,8 +22,17 @@ Frontend (React + TypeScript)          Backend (FastAPI)
 
 **Data sources (3-tier fallback):**
 - **Scorecard:** Live from Unity Catalog gold tables (8,000 services, $62.88M revenue at risk) via Statement Execution API. Falls back to mock if warehouse unavailable.
-- **Action queue reads:** Lakebase `proactive_actions` → UC `proactive_action` (10,801 actions) → mock
+- **Action queue reads:** Lakebase `proactive_actions` (10,801 actions) → UC `proactive_action` → mock
 - **Action queue writes:** Lakebase `proactive_actions` (status updates persist across restarts)
+
+### Action Queue Scope (DEC-PRI-ACTION-QUEUE-SCOPE-20261209)
+
+The live queue on `/actions` holds only the **10,801 SYNTHETIC seed actions** that were loaded into Lakebase `proactive_actions` on 2026-10-20. Its status counts are 2,684 pending, 6,181 completed and 1,936 dismissed, which add up to 10,801.
+
+- UC `proactive_action` has **11,276** rows. The extra **475 DERIVED pending** rows were written to UC on 2026-10-24 and are **analytic-only**: they show up in dashboards, metric views and Genie answers that read UC, but they are **not** in the app queue and cannot be actioned there.
+- The status names differ between stores. UC `cancelled` (1,936 SYNTHETIC) is the same set as the app's `dismissed`.
+- These 475 rows are not inserted into Lakebase, because there is no write to the live demo store without a cutover window. The decision will be revisited at the v4 cutover (P81).
+- Reconciliation: the Lakebase queue total (10,801) equals the UC SYNTHETIC count (10,801). UC total (11,276) = 10,801 + 475 DERIVED.
 
 ## Lakelink Fiber Brand
 
@@ -136,7 +145,7 @@ The app uses the Databricks SDK Statement Execution API to query gold tables dir
 - Avg resilience score: 50.0 (calibrated: 0.40×diversity + 0.30×hazard + 0.30×telemetry)
 - 1,614 critical / 4,657 high / 1,728 medium / 1 low
 - $62.88M total monthly revenue at risk
-- 10,801 proactive actions (2,646 pending, 5,798 completed)
+- 10,801 proactive actions in the live queue (2,684 pending, 6,181 completed, 1,936 dismissed); UC also has 475 DERIVED analytic-only pending rows (see Action Queue Scope)
 
 ## Status
 
@@ -145,6 +154,6 @@ The app uses the Databricks SDK Statement Execution API to query gold tables dir
 - [x] WCAG 2.1 AA accessibility (37 verified items)
 - [x] Lakelink Fiber brand compliance (0 violations)
 - [x] Responsive layout with mobile touch targets
-- [ ] Seed Lakebase action queue from UC (P8-ACTION-QUEUE-UC-SYNC)
+- [x] Seed Lakebase action queue from UC SYNTHETIC rows (10,801). DERIVED rows are out of scope by decision (DEC-PRI-ACTION-QUEUE-SCOPE-20261209)
 - [ ] Tag deployed app with `telco_project: provable_resilience_intelligence`
 - [ ] Geospatial map view for at-risk spans (future)

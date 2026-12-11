@@ -92,6 +92,8 @@
 * "State persists in Lakebase — close the browser, come back, your queue is exactly where you left it."
 * "Every action is auditable — who acted, when, what was the outcome."
 
+**Queue scope (DEC-PRI-ACTION-QUEUE-SCOPE-20261209):** The app queue shows **10,801** actions: 2,684 pending, 6,181 completed and 1,936 dismissed. These are the SYNTHETIC seed actions stored in Lakebase. UC `proactive_action` has **11,276** rows, because 475 DERIVED pending rows written on 2026-10-24 are **analytic-only**. They appear in dashboards, metric views and Genie answers, but not in the app queue. If someone asks why Genie or the dashboard shows more actions than the app, say: "The queue holds the actionable seed set; the extra 475 are analytic recommendations that we will promote at the v4 cutover." UC `cancelled` is the same set as the app's `dismissed`.
+
 ### Act 3 — The Value (4 min)
 
 #### Scene 3a: Revenue at Risk Deep Dive (2 min)
@@ -213,6 +215,7 @@
 | --- | --- | --- | --- |
 | `resource_alarm` | 7.99% NULL `span_id` (159,753 rows) | All POWER_FAIL alarms have NULL `span_id` — these are site-level (CO power failure) events, not span-level. Expected and correct. | If someone asks "why are some alarms missing span IDs?" — explain POWER_FAIL is a facility alarm. Join via `site_id IN (site_a_id, site_z_id)` for span impact. |
 | `resource_alarm` | 100% `site_id` FK validity | All 2M alarms have valid `site_id` → `geographic_site`. 300 distinct sites with POWER_FAIL. | No orphan risk on site dimension. |
+| `proactive_action` (UC) vs `proactive_actions` (Lakebase) | UC 11,276 rows; Lakebase queue 10,801 | The queue is scoped to the 10,801 SYNTHETIC seed. 475 DERIVED pending rows (2026-10-24) are UC-only and analytic-only (DEC-PRI-ACTION-QUEUE-SCOPE-20261209). UC `cancelled` = app `dismissed`. | Quote 10,801 for the app queue. Explain that a UC-based count of 11,276 or 3,159 pending includes the 475 analytic-only rows. |
 | `resource_alarm` | Transport alarms: 100% `span_id` | OSNR_DEGRADE, BER_HIGH, LOS, AMP_FAIL, FIBER_CUT always have `span_id`. | Direct span join always works for transport alarms. |
 
 > **Resilience scoring note:** The gold-layer scoring pipeline joins POWER_FAIL alarms transitively via `site_id IN (physical_resource_span.site_a_id, physical_resource_span.site_z_id)` to propagate CO-level risk to all spans terminating at that site.
