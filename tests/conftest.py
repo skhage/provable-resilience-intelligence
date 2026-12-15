@@ -90,7 +90,8 @@ def branding_allowed_references():
     """Contexts where 'Lumen' may appear (meta-docs explaining the rule)."""
     return [
         ".assistant_instructions.md",
-        "BRAND-GUIDE.md",
-        "UX-DESIGN-SPEC.md",
+        "DESIGN-SPECS.md",
+        "BRAND-GUIDE.md",  # legacy; drop with P404-DEVOPS-DELETE-OLD-SPECS
+        "UX-DESIGN-SPEC.md",  # legacy; drop with P404-DEVOPS-DELETE-OLD-SPECS
         "CONTRIBUTING.md",
     ]

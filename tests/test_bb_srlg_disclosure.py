@@ -1,6 +1,6 @@
 """P36-APP-V4-BB-SRLG-DISCLOSURE: bb_srlg_coverage state, crosses_backbone, backbone edges, UI copy.
 
-Spec: apps/V4-KPI-COPY-SPEC.md §2, §6.3, §6.4. Gated by PRI_V4_KPIS (default false).
+Spec: apps/DESIGN-SPECS.md Part 4 (V4-KPI-COPY-SPEC) §2, §6.3, §6.4. Gated by PRI_V4_KPIS (default false).
 Project: Lakelink Fiber — Provable Resilience Intelligence
 """
 

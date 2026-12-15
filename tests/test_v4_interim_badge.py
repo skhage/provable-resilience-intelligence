@@ -1,6 +1,6 @@
 """P41-APP-V4-INTERIM-BADGE: report_status API field, Interim badge, (metro/access), §6.4 formatting.
 
-Spec: apps/V4-KPI-COPY-SPEC.md §6.2-6.4. Gated by PRI_V4_KPIS (default false).
+Spec: apps/DESIGN-SPECS.md Part 4 (V4-KPI-COPY-SPEC) §6.2-6.4. Gated by PRI_V4_KPIS (default false).
 Project: Lakelink Fiber — Provable Resilience Intelligence
 """
 
