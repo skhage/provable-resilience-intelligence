@@ -223,7 +223,6 @@ jobs:
           # CEO Directive: All assets must use "Lakelink Fiber", never "Lumen Technologies"
           # Allowlist (meta-docs/enforcers that explain the rule): .assistant_instructions.md,
           # DESIGN-SPECS.md (merged design specs, BUG-DW-209), CONTRIBUTING.md,
-          # the three legacy spec names below (kept until @devops deletes the old files in P404-DEVOPS-DELETE-OLD-SPECS),
           # .github/ (this check itself) and tests/ (branding test fixtures).
           FORBIDDEN=$(grep -rn "Lumen Technologies\|Lumen Enterprise" \
             --include='*.py' --include='*.sql' --include='*.yml' --include='*.yaml' \
@@ -232,10 +231,7 @@ jobs:
             --exclude-dir=.git --exclude-dir=.github --exclude-dir=tests \
             . | grep -v -e '.assistant_instructions.md' \
                      -e 'DESIGN-SPECS.md' \
-                     -e 'BRAND-GUIDE.md' \
-                     -e 'UX-DESIGN-SPEC.md' \
-                     -e 'CONTRIBUTING.md' \
-                     -e 'design-system.md' || true)
+                     -e 'CONTRIBUTING.md' || true)
           if [ -n "$FORBIDDEN" ]; then
             echo "::error::Branding violation — found forbidden references:"
             echo "$FORBIDDEN"

@@ -91,7 +91,5 @@ def branding_allowed_references():
     return [
         ".assistant_instructions.md",
         "DESIGN-SPECS.md",
-        "BRAND-GUIDE.md",  # legacy; drop with P404-DEVOPS-DELETE-OLD-SPECS
-        "UX-DESIGN-SPEC.md",  # legacy; drop with P404-DEVOPS-DELETE-OLD-SPECS
         "CONTRIBUTING.md",
     ]

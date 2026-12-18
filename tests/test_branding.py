@@ -25,10 +25,7 @@ SCAN_EXTENSIONS = {
 META_EXCEPTIONS = {
     ".assistant_instructions.md",
     "DESIGN-SPECS.md",  # merged design specs (BUG-DW-209)
-    "BRAND-GUIDE.md",  # legacy; drop with P404-DEVOPS-DELETE-OLD-SPECS
-    "UX-DESIGN-SPEC.md",  # legacy; drop with P404-DEVOPS-DELETE-OLD-SPECS
     "CONTRIBUTING.md",
-    "design-system.md",  # legacy; drop with P404-DEVOPS-DELETE-OLD-SPECS
 }
 
 # Directories excluded from the scan (mirrors the CI branding grep in .github/workflows/ci.yml):
