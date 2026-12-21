@@ -15,7 +15,7 @@
  *  - BUG-QA-171: if the user moved focus outside the boundary while the retry was in flight
  *    (late resolve or late re-error), focus is left where the user put it.
  *
- * The decisions live in lib/retry-focus.ts (pure, Node-tested in tests/test_retry_focus_qa171.py).
+ * The decisions live in lib/retry-focus.ts (pure, Node-tested in tests/test_retry.py (section test_retry_focus_qa171)).
  *
  * Generalises the BUG-DW-105 /topology path-trace fix. Lakelink Fiber tokens only.
  */

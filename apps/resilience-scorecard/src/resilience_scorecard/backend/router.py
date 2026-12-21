@@ -827,7 +827,7 @@ def get_feature_flags(config: Dependencies.Config):
 # P68-APP-PROVISIONAL-BADGE (V4-KPI-COPY-SPEC §7.1): per-object cutover status from the freeze
 # manifest. Drives the PROVISIONAL badge on surfaces whose source object is KEPT_V3_PROVISIONAL.
 # BUG-QA-100: the fallback is derived from the runbook PARTIAL_KEEP_V3 mirror minus DEFERRED_V4_1
-# (see provisional_objects.py; the sync test is tests/test_provisional_objects_qa100.py).
+# (see provisional_objects.py; the sync test is tests/test_provisional.py (section test_provisional_objects_qa100)).
 _DEFAULT_PROVISIONAL_OBJECTS = list(DEFAULT_PROVISIONAL_OBJECTS)
 
 

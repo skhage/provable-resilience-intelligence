@@ -7,7 +7,7 @@ DEC id 44 FK consumers). In partial mode, each of those objects gets one of two 
   * KEPT_V3_PROVISIONAL: the v3 live object stays the source, so the UI must show the PROVISIONAL label (DEC-42).
   * DEFERRED_V4_1: a v4-only object (no v3 live object and not in the v3 manifest). Nothing is
     kept, so there is no PROVISIONAL label.
-tests/test_provisional_objects_qa100.py checks that this module stays in sync with the runbook.
+tests/test_provisional.py (section test_provisional_objects_qa100) checks that this module stays in sync with the runbook.
 """
 from __future__ import annotations
 

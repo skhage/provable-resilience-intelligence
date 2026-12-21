@@ -40,4 +40,4 @@ READY TO RUN once the CEO authorizes it. The runbook code, tests, bundle and dec
 
 * origin: main = develop = 2632e12. devops/session-25-hygiene is about 171 commits ahead of main, 0 behind, and in sync with origin.
 * Open PR #1 (devops/session-24-ci-review, d17a694) is stale and needs the CEO to close or delete it.
-* Uncommitted WIP from other agents is left alone: the v4 writer notebooks, `ops/p96`, `runbooks/`, and a 1-line docstring change in `test_product_catalog_tiers_dw169.py`.
+* Uncommitted WIP from other agents is left alone: the v4 writer notebooks, `ops/p96`, `runbooks/`, and a 1-line docstring change in `test_product_catalog.py (section test_product_catalog_tiers_dw169)`.
