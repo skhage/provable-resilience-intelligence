@@ -93,7 +93,7 @@ ORDER BY r.overall_score ASC
 # P363 / V4-KPI-COPY-SPEC §8.4: governed risk levels. Cuts are read from risk_band_vocabulary
 # (GOVERNED_RISK_LEVEL, is_governed) so the app matches the resilience_score MV, Genie and the
 # dashboards (40/60/80). Live 2026-11-27: 848 / 2,932 / 3,172 / 1,048 = 8,000.
-# One literal per statement (test_provisional_dw124 parses _SUMMARY_SQL's FROM/JOIN tables).
+# One literal per statement (tests/test_provisional.py, section test_provisional_dw124, parses _SUMMARY_SQL's FROM/JOIN tables).
 _SUMMARY_SQL = """
 WITH governed AS (
   SELECT governed_risk_level AS level, score_min_inclusive, score_max_exclusive
